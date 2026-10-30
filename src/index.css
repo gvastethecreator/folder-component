@@ -132,7 +132,7 @@ input[type="color"] {
 }
 
 .stage {
-  padding: 1.5rem 2rem 2rem;
+  padding: 1.5rem 1.5rem 1.5rem;
 }
 
 .gallery-header {
@@ -317,11 +317,6 @@ input[type="color"] {
   aspect-ratio: 7 / 5;
 }
 
-/* Folder browser, toolbar and engine row stay together, centered in the stage. */
-.single-folder-preview[data-preview-mode="compare"] {
-  justify-content: center;
-}
-
 .engine-compare {
   display: flex;
   width: min(100%, 72rem);
@@ -476,7 +471,7 @@ input[type="color"] {
 
 /* Centered in the stage; top padding is headroom for the first row's expanded cards. */
 .folders-grid {
-  --grid-gap: 1.25rem;
+  --grid-gap: 1rem;
   display: grid;
   width: 100%;
   max-width: calc(var(--grid-item-min) * 9 + var(--grid-gap) * 8 + 2rem);
@@ -484,9 +479,9 @@ input[type="color"] {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-item-min)), 1fr));
   align-content: center;
   justify-items: center;
-  gap: 3.5rem var(--grid-gap);
+  gap: 3rem var(--grid-gap);
   margin-inline: auto;
-  padding: 6rem 0.5rem 2rem;
+  padding: 5rem 0 1rem;
 }
 
 .style-folder[data-folder-shape="vertical"].folder-compact {
