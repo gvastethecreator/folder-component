@@ -285,8 +285,6 @@ test.describe("playground controls", () => {
     await setRange(page, "Cover opacity", 0.45);
     await setRange(page, "Cover blur", 10);
     await setRange(page, "Border size", 2);
-    await expect(folder).toHaveCSS("--folder-cover-image-opacity", "0.45");
-    await expect(folder).toHaveCSS("--folder-cover-image-blur", "10px");
     await expect(cover).toHaveCSS("opacity", "0.45");
     await expect(cover).toHaveCSS("filter", "blur(10px)");
     await expect(label).toHaveCSS("filter", "none");
@@ -452,7 +450,14 @@ test.describe("playground controls", () => {
     await expect(page.locator('[data-tab-alignment="right"]')).toHaveCount(20);
 
     await setRange(page, "Tab width", 70);
-    await expect(folders.first()).toHaveCSS("--folder-tab-width", "70%");
+    await expect
+      .poll(() =>
+        folders
+          .first()
+          .locator(".folder-tab")
+          .evaluate((tab) => tab.getBoundingClientRect().width / tab.parentElement!.clientWidth),
+      )
+      .toBeCloseTo(0.7, 2);
 
     await setRange(page, "Border size", 3);
     await expect(folders.first()).toHaveCSS("--folder-border-width", "3px");
@@ -482,8 +487,6 @@ test.describe("playground controls", () => {
     );
     await setRange(page, "Shadow blur", 28);
     await setRange(page, "Shadow opacity", 0.36);
-    await expect(folders.first()).toHaveCSS("--folder-card-shadow-blur", "28px");
-    await expect(folders.first()).toHaveCSS("--folder-card-shadow-opacity", "0.36");
     await expect(folders.first().locator(".file-card").first()).toHaveCSS(
       "box-shadow",
       "rgba(0, 0, 0, 0.36) 0px 10px 28px 0px",
@@ -698,4 +701,31 @@ test("renders deterministic fallback when Pexels requests fail", async ({ page }
   await expect.poll(() => fallback.count()).toBeGreaterThan(0);
   await expect(fallback.first()).toBeVisible();
   await expect(fallback.first()).toHaveAttribute("data-image-state", "fallback");
+});
+
+test("compares five engines side by side and restores settings from the URL", async ({ page }) => {
+  test.setTimeout(60_000);
+  await openPlayground(page);
+  await page.getByRole("button", { name: "Compare", exact: true }).click();
+  const compare = page.getByRole("region", { name: "Engine comparison" });
+  await expect(compare.locator(folderSelector)).toHaveCount(5);
+
+  await compare.getByRole("button", { name: "Open all" }).click();
+  for (const [label] of engines) {
+    await expect(compare.getByLabel(`${label} settle time`)).toHaveText(/^\d+ ms$/);
+  }
+  await expect(compare.getByLabel("Worst frame")).toHaveText(/^Worst frame \d+ ms$/);
+  await expect(compare.getByText(/^Last run: open/)).toBeVisible();
+
+  await openControlSection(page, "Animation & interaction");
+  await page
+    .getByRole("group", { name: "Engine" })
+    .getByRole("button", { name: "WAAPI", exact: true })
+    .click();
+  await expect.poll(() => page.url()).toContain("config=");
+  await page.reload();
+  await expect(page.locator(folderSelector).first()).toHaveAttribute(
+    "data-animation-engine",
+    "waapi",
+  );
 });

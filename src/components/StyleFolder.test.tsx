@@ -2,10 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import StyleFolder from "./StyleFolder";
 import { STYLES_DATA } from "../data/stylesData";
-import {
-  WINDOWS11_FOLDER_BACK_PATH,
-  WINDOWS11_FOLDER_FRONT_PATH,
-} from "../config/folderShapeGeometry";
+import { folderLayers } from "folder-core";
 import type { SpringSettings } from "../types";
 
 const springSettings: SpringSettings = { stiffness: 185, damping: 14, mass: 1.0 };
@@ -173,19 +170,18 @@ describe("StyleFolder", () => {
     expect(button).toHaveAttribute("data-tab-alignment", "right");
     expect(button).toHaveAttribute("data-label-visible", "false");
     expect(button).toHaveStyle({
-      "--folder-size": "156px",
-      "--folder-tab-width": "68%",
-      "--folder-tab-height": "18px",
+      width: "min(100%, 156px)",
       "--folder-border-width": "2.5px",
       "--folder-border-opacity": "45%",
-      "--folder-card-shadow-blur": "26px",
-      "--folder-card-shadow-offset": "9px",
-      "--folder-card-shadow-opacity": "0.4",
       "--folder-radius": "20px",
     });
-    expect(container.querySelector(".file-card")).toHaveStyle({
-      boxShadow: expect.stringContaining("var(--folder-card-shadow-opacity)"),
-    });
+    const tab = container.querySelector<HTMLElement>(".folder-tab")!;
+    expect(tab.style.width).toBe("68%");
+    expect(tab.style.height).toBe("18px");
+    expect(tab.style.top).toBe("-18px");
+    expect(container.querySelector<HTMLElement>(".file-card")!.style.boxShadow).toBe(
+      "0 9px 26px rgb(var(--folder-shadow-rgb) / 0.4)",
+    );
     expect(container.querySelector(".folder-label")).not.toBeInTheDocument();
   });
 
@@ -206,20 +202,21 @@ describe("StyleFolder", () => {
     const cover = screen.getByAltText(folder.title);
 
     expect(button).toHaveAttribute("data-folder-shape", "windows11");
-    expect(button).toHaveStyle({
-      "--folder-cover-image-opacity": "0.55",
-      "--folder-cover-image-blur": "9px",
-    });
-    expect(button.style.getPropertyValue("--windows11-folder-back-clip")).toContain(
-      "windows11-folder-back",
-    );
-    expect(button.style.getPropertyValue("--windows11-folder-front-clip")).toContain(
-      "windows11-folder-front",
-    );
+    expect(cover.style.opacity).toBe("0.55");
+    expect(cover.style.filter).toBe("blur(9px)");
+    const backClip = container.querySelector<HTMLElement>(".folder-back")!.style.clipPath;
+    const frontClip = container.querySelector<HTMLElement>(".folder-front")!.style.clipPath;
+    expect(
+      container.querySelector(`clipPath[id="${backClip.match(/#([^")]+)/)?.[1]}"]`),
+    ).toBeInTheDocument();
+    expect(
+      container.querySelector(`clipPath[id="${frontClip.match(/#([^")]+)/)?.[1]}"]`),
+    ).toBeInTheDocument();
     expect(cover).toHaveClass("folder-cover-image");
     expect(container.querySelectorAll(".windows11-folder-outline")).toHaveLength(2);
-    expect(container.querySelector(`path[d="${WINDOWS11_FOLDER_BACK_PATH}"]`)).toBeInTheDocument();
-    expect(container.querySelector(`path[d="${WINDOWS11_FOLDER_FRONT_PATH}"]`)).toBeInTheDocument();
+    const { back, front } = folderLayers();
+    expect(container.querySelector(`path[d="${back}"]`)).toBeInTheDocument();
+    expect(container.querySelector(`path[d="${front}"]`)).toBeInTheDocument();
     expect(container.querySelector(".folder-label")).toContainElement(
       screen.getByText(folder.title),
     );

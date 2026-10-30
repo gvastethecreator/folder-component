@@ -7,17 +7,14 @@ import {
   loadFolderEngineController,
   type FolderEngineController,
   type FolderEngineOptions,
+  type FolderEngineTuning,
 } from "../animation/folderEngines";
 import { getCollapsedTransforms, getExpandedTransforms } from "../animation/folderGeometry";
 import { getMotionDuration } from "../animation/animationTiming";
 import ImageWithFallback, { neutralTone } from "./ImageWithFallback";
 import { FOLDER_PALETTES } from "../config/playgroundCatalog";
-import {
-  getWindows11ClipTransform,
-  getWindows11FolderPaths,
-  getWindows11OutlineTransform,
-  WINDOWS11_FOLDER_VIEWBOX,
-} from "../config/folderShapeGeometry";
+import { FOLDER_VIEWBOX, folderLayers, tabTransform } from "folder-core";
+import { getWindows11ClipTransform } from "../config/folderShapeGeometry";
 import type {
   AnimationEngine,
   DeploymentStyle,
@@ -80,6 +77,8 @@ interface StyleFolderProps {
   coverImageOpacity?: number;
   coverImageBlur?: number;
   animationEngine?: AnimationEngine;
+  /** Opens the folder from outside, as the engine comparison row does. */
+  forceOpen?: boolean;
 }
 
 const clamp = (minimum: number, maximum: number, value: number) =>
@@ -136,6 +135,7 @@ function StyleFolder({
   coverImageOpacity = 1,
   coverImageBlur = 0,
   animationEngine = "gsap",
+  forceOpen = false,
 }: StyleFolderProps) {
   const shapeInstanceId = useId().replaceAll(":", "");
   const rootRef = useRef<HTMLDivElement>(null);
@@ -143,6 +143,7 @@ function StyleFolder({
   const flashRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
   const engineControllerRef = useRef<FolderEngineController | null>(null);
+  const engineOptionsRef = useRef<FolderEngineOptions | null>(null);
   const isOpenRef = useRef(false);
   const reducedMotion = useReducedMotionPreference();
   const supportsVisibilityDeferral =
@@ -154,16 +155,21 @@ function StyleFolder({
   const [isNearViewport, setIsNearViewport] = useState(priority || !supportsVisibilityDeferral);
 
   const activeFiles = folder.files.slice(0, visibleCardsCount);
-  const isOpen = isHovered || isFocused || isLocked;
+  const isOpen = forceOpen || isHovered || isFocused || isLocked;
   isOpenRef.current = isOpen;
   const layoutScale = compact ? clamp(0.34, 0.72, gridItemSize / 288) : 1;
   const palette = FOLDER_PALETTES[paletteId];
-  const isWindows11Shape = folderShape === "windows11";
   const windows11BackClipId = `windows11-folder-back-${shapeInstanceId}`;
   const windows11FrontClipId = `windows11-folder-front-${shapeInstanceId}`;
+  // Slider-driven values go on the elements that use them: a custom property on the folder root
+  // would restyle every descendant (about 560 nodes across the grid) on each slider frame.
+  const cardShadow = `0 ${Math.round(cardShadowBlur * 0.34)}px ${cardShadowBlur}px rgb(var(--folder-shadow-rgb) / ${cardShadowOpacity})`;
   const windows11ClipTransform = getWindows11ClipTransform(tabAlignment);
-  const windows11OutlineTransform = getWindows11OutlineTransform(tabAlignment);
-  const windows11Paths = getWindows11FolderPaths(tabWidth, tabHeight, folderRadius);
+  const windows11OutlineTransform = tabTransform(tabAlignment);
+  const windows11Paths =
+    folderShape === "windows11"
+      ? folderLayers({ tabWidth, tabHeight, radius: folderRadius })
+      : null;
 
   useEffect(() => {
     if (isNearViewport || !supportsVisibilityDeferral || !rootRef.current) return;
@@ -185,38 +191,44 @@ function StyleFolder({
     if (clickBehavior !== "toggle") setIsLocked(false);
   }, [clickBehavior]);
 
+  const getTuning = (count: number): FolderEngineTuning => ({
+    collapsed: getCollapsedTransforms(count, fanDirection, deploymentStyle, layoutScale),
+    expanded: getExpandedTransforms(count, {
+      deploymentStyle,
+      fanDirection,
+      fanAngle,
+      orientation,
+      spacingMultiplier,
+      layoutScale,
+    }),
+    frontOpen: {
+      y: clamp(2, 7, Math.abs(coverTilt) / 4),
+      scale: clamp(0.95, 0.99, 1 - Math.abs(coverTilt) / 800),
+    },
+    transitionCurve,
+    springSettings,
+    duration: getMotionDuration(transitionCurve, springSettings),
+    staggerDelay,
+  });
+
   const getEngineOptions = (): FolderEngineOptions | null => {
     const root = rootRef.current;
     const front = frontRef.current;
     const cards = cardRefs.current.slice(0, activeFiles.length).filter(Boolean) as HTMLDivElement[];
     if (!root || !front || cards.length === 0) return null;
 
-    return {
+    const options: FolderEngineOptions = {
       engine: animationEngine,
       root,
       cards,
       front,
       flash: flashRef.current,
-      collapsed: getCollapsedTransforms(cards.length, fanDirection, deploymentStyle, layoutScale),
-      expanded: getExpandedTransforms(cards.length, {
-        deploymentStyle,
-        fanDirection,
-        fanAngle,
-        orientation,
-        spacingMultiplier,
-        layoutScale,
-      }),
-      frontOpen: {
-        y: clamp(2, 7, Math.abs(coverTilt) / 4),
-        scale: clamp(0.95, 0.99, 1 - Math.abs(coverTilt) / 800),
-      },
       initialOpen: isOpenRef.current,
       reducedMotion,
-      transitionCurve,
-      springSettings,
-      duration: getMotionDuration(transitionCurve, springSettings),
-      staggerDelay,
+      ...getTuning(cards.length),
     };
+    engineOptionsRef.current = options;
+    return options;
   };
 
   useGSAP(
@@ -241,24 +253,7 @@ function StyleFolder({
     },
     {
       scope: rootRef,
-      dependencies: [
-        animationEngine,
-        isNearViewport,
-        activeFiles.length,
-        deploymentStyle,
-        fanDirection,
-        fanAngle,
-        orientation,
-        spacingMultiplier,
-        layoutScale,
-        coverTilt,
-        staggerDelay,
-        transitionCurve,
-        springSettings.stiffness,
-        springSettings.damping,
-        springSettings.mass,
-        reducedMotion,
-      ],
+      dependencies: [animationEngine, isNearViewport, activeFiles.length, reducedMotion],
       revertOnUpdate: true,
     },
   );
@@ -294,10 +289,20 @@ function StyleFolder({
       controller?.destroy();
       if (engineControllerRef.current === controller) engineControllerRef.current = null;
     };
+  }, [animationEngine, isNearViewport, activeFiles.length, reducedMotion]);
+
+  // Slider drags change tuning every frame: update the live options in place and snap, instead
+  // of tearing down and rebuilding every folder's engine controller.
+  useEffect(() => {
+    const options = engineOptionsRef.current;
+    if (!options) return;
+    const collapsed = JSON.stringify(options.collapsed);
+    Object.assign(options, getTuning(options.cards.length));
+    // A closed folder only moves when its collapsed pose changed.
+    if (isOpenRef.current || JSON.stringify(options.collapsed) !== collapsed) {
+      engineControllerRef.current?.setOpen(isOpenRef.current, true);
+    }
   }, [
-    animationEngine,
-    isNearViewport,
-    activeFiles.length,
     deploymentStyle,
     fanDirection,
     fanAngle,
@@ -310,7 +315,6 @@ function StyleFolder({
     springSettings.stiffness,
     springSettings.damping,
     springSettings.mass,
-    reducedMotion,
   ]);
 
   useEffect(() => {
@@ -362,24 +366,14 @@ function StyleFolder({
       style={
         {
           zIndex: isOpen ? 50 : 1,
+          width: compact ? `min(100%, ${gridItemSize}px)` : undefined,
           "--folder-palette-accent": palette.colors[0],
           "--folder-palette-mid": palette.colors[1],
           "--folder-palette-deep": palette.colors[2],
-          "--folder-size": `${gridItemSize}px`,
           "--folder-radius": `${folderRadius}px`,
           "--folder-inner-radius": `${Math.max(0, folderRadius - 2)}px`,
           "--folder-border-width": `${folderBorderWidth}px`,
           "--folder-border-opacity": `${folderBorderOpacity * 100}%`,
-          "--folder-card-shadow-blur": `${cardShadowBlur}px`,
-          "--folder-card-shadow-offset": `${Math.round(cardShadowBlur * 0.34)}px`,
-          "--folder-card-shadow-opacity": cardShadowOpacity,
-          "--folder-tab-width": `${tabWidth}%`,
-          "--folder-tab-height": `${tabHeight}px`,
-          "--folder-cover-image-opacity": coverImageOpacity,
-          "--folder-cover-image-blur": `${coverImageBlur}px`,
-          "--folder-cover-image-scale": 1 + Math.min(0.14, coverImageBlur / 160),
-          "--windows11-folder-back-clip": `url(#${windows11BackClipId})`,
-          "--windows11-folder-front-clip": `url(#${windows11FrontClipId})`,
         } as CSSProperties
       }
       onPointerEnter={() => setIsHovered(true)}
@@ -393,7 +387,7 @@ function StyleFolder({
         handleFolderClick();
       }}
     >
-      {isWindows11Shape && (
+      {windows11Paths && (
         <svg className="folder-shape-defs" aria-hidden="true" focusable="false">
           <defs>
             <clipPath id={windows11BackClipId} clipPathUnits="objectBoundingBox">
@@ -409,9 +403,22 @@ function StyleFolder({
       <div
         id={`folder-back-${folder.id}`}
         className="folder-back folder-surface absolute inset-0 border bg-neutral-900"
+        style={
+          windows11Paths
+            ? { clipPath: `url(#${windows11BackClipId})`, filter: `drop-shadow(${cardShadow})` }
+            : undefined
+        }
       >
         {cardStyle === "folder" && (
-          <div className="folder-tab absolute" aria-hidden="true">
+          <div
+            className="folder-tab absolute"
+            aria-hidden="true"
+            style={{
+              width: `${tabWidth}%`,
+              height: tabHeight,
+              top: windows11Paths ? 0 : -tabHeight,
+            }}
+          >
             <div className="folder-tab-content absolute">
               {tabFill === "image" && visualSource === "image" ? (
                 <ImageWithFallback
@@ -446,10 +453,10 @@ function StyleFolder({
         </div>
       </div>
 
-      {isWindows11Shape && (
+      {windows11Paths && (
         <svg
           className="windows11-folder-outline windows11-folder-outline-back"
-          viewBox={WINDOWS11_FOLDER_VIEWBOX}
+          viewBox={FOLDER_VIEWBOX}
           preserveAspectRatio="none"
           aria-hidden="true"
           focusable="false"
@@ -474,6 +481,7 @@ function StyleFolder({
             style={{
               zIndex: 10 + index,
               transformOrigin: "bottom center",
+              boxShadow: cardShadow,
             }}
           >
             {visualSource === "image" ? (
@@ -524,7 +532,10 @@ function StyleFolder({
           transformOrigin: "bottom center",
         }}
       >
-        <div className="folder-front folder-surface absolute inset-0 overflow-hidden border bg-neutral-900">
+        <div
+          className="folder-front folder-surface absolute inset-0 overflow-hidden border bg-neutral-900"
+          style={windows11Paths ? { clipPath: `url(#${windows11FrontClipId})` } : undefined}
+        >
           {visualSource === "image" ? (
             <ImageWithFallback
               src={folder.coverImage}
@@ -535,6 +546,11 @@ function StyleFolder({
               width={800}
               height={1000}
               className="folder-cover-image h-full w-full object-cover"
+              style={{
+                opacity: coverImageOpacity,
+                filter: `blur(${coverImageBlur}px)`,
+                transform: `scale(${1 + Math.min(0.14, coverImageBlur / 160)})`,
+              }}
               referrerPolicy="no-referrer"
               loading={priority ? "eager" : "lazy"}
               fetchPriority={priority ? "high" : "auto"}
@@ -592,10 +608,10 @@ function StyleFolder({
           />
         </div>
 
-        {isWindows11Shape && (
+        {windows11Paths && (
           <svg
             className="windows11-folder-outline windows11-folder-outline-front"
-            viewBox={WINDOWS11_FOLDER_VIEWBOX}
+            viewBox={FOLDER_VIEWBOX}
             preserveAspectRatio="none"
             aria-hidden="true"
             focusable="false"

@@ -95,6 +95,20 @@ describe("App", () => {
     expect(document.querySelectorAll('[id^="folder-container-"]')).toHaveLength(20);
   }, 20_000);
 
+  it("compares the current folder in all five engines and opens them together", () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Compare" }));
+    const compare = screen.getByRole("region", { name: "Engine comparison" });
+    const folders = [...compare.querySelectorAll<HTMLElement>('[id^="folder-container-"]')];
+
+    expect(folders.map((folder) => folder.dataset.animationEngine)).toEqual(
+      ENGINE_CATALOG_LIST.map((engine) => engine.id),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Open all" }));
+    folders.forEach((folder) => expect(folder).toHaveAttribute("aria-expanded", "true"));
+  });
+
   it("switches the complete application chrome to light mode", () => {
     render(<App />);
 

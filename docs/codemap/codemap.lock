@@ -1,87 +1,299 @@
 {
-  "source_commit": "1f186a1d7d77f6694321b50c34594025d1ce2c2e",
+  "schema_version": 2,
+  "source_commit": "d8f231eb13d2528cfc975465be397b3450a17728",
   "working_tree_dirty": true,
-  "generated_at": "2026-08-15T09:31:20Z",
-  "scanned_scope": [
-    "."
-  ],
-  "excluded_directories": [
-    ".cache",
-    ".git",
-    ".hg",
-    ".next",
-    ".nuxt",
-    ".scratch",
-    ".svn",
-    ".turbo",
-    ".venv",
-    "__pycache__",
-    "build",
-    "coverage",
-    "dist",
-    "docs/codemap",
-    "generated",
-    "node_modules",
-    "out",
-    "target",
-    "vendor",
-    "venv"
-  ],
-  "fingerprint_algorithm": "sha256-path-content-v1",
-  "modules": [
-    {
-      "id": ".",
-      "path": ".",
-      "file_count": 14,
-      "fingerprint": "bfc9c7fe8d5d41c31043473d2230c1b0defe2cb3fc3c0fb8b1fd6e305b4f0bf1"
+  "generated_at": "2026-10-30T15:51:44Z",
+  "generation_id": "830f9e9e3f7c91c652e64ceda0298a08063ba9277a84f6fdfeb226d4bca11170",
+  "analysis": {
+    "version": "syntax-1",
+    "digest": "ae6d608d107619ec3efae990b53b43e523c90e8f5d2c3e86ab86c9e8ec95d260"
+  },
+  "inventory": {
+    "policy": {
+      "inventory": "working-tree",
+      "scope": [
+        "."
+      ],
+      "exclude": [
+        ".agents",
+        ".cache",
+        ".git",
+        ".hg",
+        ".next",
+        ".nuxt",
+        ".obsidian",
+        ".scratch",
+        ".svn",
+        ".turbo",
+        ".venv",
+        ".vscode",
+        "__pycache__",
+        "build",
+        "coverage",
+        "dist",
+        "docs/codemap",
+        "generated",
+        "node_modules",
+        "out",
+        "target",
+        "vendor",
+        "venv"
+      ],
+      "config_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
     },
-    {
-      "id": ".github",
-      "path": ".github",
-      "file_count": 2,
-      "fingerprint": "6c9e30e07fad534db2be5e081080641cc88ac9bb9b1eb41d91f1da7779f243c4"
-    },
-    {
-      "id": ".vscode",
-      "path": ".vscode",
-      "file_count": 1,
-      "fingerprint": "992d302eeb596670393592719a06637be06a4a328685f19a1a70ee0798843fc3"
-    },
-    {
-      "id": "docs",
-      "path": "docs",
-      "file_count": 9,
-      "fingerprint": "3087f5d01e8f3000b691d9b72b4b2686028df6f7746ef808dfb57dcde1ef52fa"
-    },
-    {
-      "id": "e2e",
-      "path": "e2e",
-      "file_count": 2,
-      "fingerprint": "0cd4f0a36591e229326ca5d49c0625bcd675162b1e4ed06d7cfdd9a659ff231b"
-    },
-    {
-      "id": "logs",
-      "path": "logs",
-      "file_count": 1,
-      "fingerprint": "ca529b17df8b65dae6995867d41e104507c5c3ca157c97969ee8239763ca9b70"
-    },
-    {
-      "id": "public",
-      "path": "public",
-      "file_count": 1,
-      "fingerprint": "8c62c016eb7405bc036acdb95304af3dfc9a407fb8e2b41423e4614ed17ab7f7"
-    },
-    {
-      "id": "scripts",
-      "path": "scripts",
-      "file_count": 1,
-      "fingerprint": "e8176385366f3c736c98583909132670dc44552486b101db1f843393ecdfdfae"
-    },
-    {
-      "id": "src",
-      "path": "src",
-      "file_count": 25,
-      "fingerprint": "21cad4a59a65c4de69c71aa28745927fafdeb416a717a41e2854be7342018cd8"
-    }
-  ]
+    "files": [
+      {
+        "path": "e2e/animation-compatibility.spec.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fdb705892c409fe5f3c5151334c6c35335c687170a5d5a952737f29161e8123d",
+        "size": 15360
+      },
+      {
+        "path": "e2e/playground.spec.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "c53b5ddad243f62c4869c94008564ca0dcc6f02d0e0c5e25f16ad168fd61eacb",
+        "size": 31782
+      },
+      {
+        "path": "package.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "c9ae09a3ea21cd57b36d13e64a86d2403ee577724bf3a376bc460cc2ae62c6c4",
+        "size": 2239
+      },
+      {
+        "path": "playwright.config.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a8307a01af69b5467afdaab4c5cae09f81b188ba06e234bd8cc3f1b1b55c2a8f",
+        "size": 949
+      },
+      {
+        "path": "scripts/clean.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "2c525a8975dde105d4d69052f9149a4b7f60e2004c4c75a4a14693f489da69c0",
+        "size": 901
+      },
+      {
+        "path": "src/App.test.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "b345acd39ecbe11846b4e393ba55f30a1056e3e6d759c13f0c6dbcd0875079d3",
+        "size": 13674
+      },
+      {
+        "path": "src/App.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "306703ba167007ee27a272243350a60dd1d406b880f8f5fbbfd7b158f1a11e9e",
+        "size": 14800
+      },
+      {
+        "path": "src/animation/animationTiming.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "3d04822cc6f5ac56db6104f71495e259000256824c6dcfafd51fafd6afa5badd",
+        "size": 1647
+      },
+      {
+        "path": "src/animation/animationTiming.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "4abde2eddaced2b5a90d8c3bbe2c0d644c0a31645d6839d0f9c841ad4dbd9c88",
+        "size": 1729
+      },
+      {
+        "path": "src/animation/animeFolderEngine.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "f61eab26e52bc4c2c2d0b0210b47d1cdebc952a94497f79041844097564745b4",
+        "size": 3213
+      },
+      {
+        "path": "src/animation/engineCatalog.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "de83ec0c8fa357c338a90c58d0380f39017b24be6f9a87c15e718a8c425586a0",
+        "size": 22499
+      },
+      {
+        "path": "src/animation/folderEngines.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "8d19a3af5457832410b85a6a2375633a44da77b8bac4251b5e92e117852195d4",
+        "size": 13186
+      },
+      {
+        "path": "src/animation/folderGeometry.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1d75830be046a6b2ec24ad1be63b919cafa0d14dcc2d91d3e06e776571dbe91c",
+        "size": 3130
+      },
+      {
+        "path": "src/animation/folderGeometry.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "27b2a8e3506a6f741acc9679ddb8a58eac5cb5f3b11e68a2574e3c8c1e1c1ecd",
+        "size": 6647
+      },
+      {
+        "path": "src/animation/motionFolderEngine.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "a45715629da055bd6ae5993d132d1823a4f36ce82af02bc4c0ee83a4e110581c",
+        "size": 3540
+      },
+      {
+        "path": "src/components/EngineCompare.tsx",
+        "origin": "untracked",
+        "state": "present",
+        "digest": "43cf509836a3a56c601bbc199cdae53099445bafe2f6faeefb90c6cff3cdcd5f",
+        "size": 5385
+      },
+      {
+        "path": "src/components/ImageWithFallback.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "246fd8e6ca1fb65330206565baf19b58b68ef58d6ea064a9441ba6e9a40b5539",
+        "size": 1736
+      },
+      {
+        "path": "src/components/PlaygroundControls.test.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fd9f86542105e8ac635551801a274088e620e49a72cdf3ed2c0004a7251edfd3",
+        "size": 15941
+      },
+      {
+        "path": "src/components/PlaygroundControls.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "e543f5cc097c7b1d4ab91540d6b8f896c6a01887772aec89007a670ef4102ab9",
+        "size": 37491
+      },
+      {
+        "path": "src/components/StyleFolder.test.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "9d5fef79c4e158c405adb3b513c1255558904dfd691785c36b1fe1305c5e744f",
+        "size": 11282
+      },
+      {
+        "path": "src/components/StyleFolder.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "62073d977733d99cc17910068ae38c3b8a3811f49d60f97dae9b9148dc5dcd97",
+        "size": 21893
+      },
+      {
+        "path": "src/config/folderShapeGeometry.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "ca70cc90178d21af138a1145345ecb6b9d3724b7710852384a2961905027ed02",
+        "size": 450
+      },
+      {
+        "path": "src/config/folderShapeGeometry.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "1200713f22943a01011e85a7bcfcbbe6124d537f187d3e3b317c64b697b7ef47",
+        "size": 522
+      },
+      {
+        "path": "src/config/playgroundCatalog.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "5750ff7a0099fa0fe72859d6fc74eae5b7da0748e9647f246b572eba44ae7b2b",
+        "size": 4909
+      },
+      {
+        "path": "src/config/shareableConfig.test.ts",
+        "origin": "untracked",
+        "state": "present",
+        "digest": "6a508afdebf2a8acc1d1d7c36626bfa3394677ad32ed40dcdf766b3bfc993707",
+        "size": 1607
+      },
+      {
+        "path": "src/config/shareableConfig.ts",
+        "origin": "untracked",
+        "state": "present",
+        "digest": "a0fe638716ba7512107bd62ec686d830a5ebbc93ac117a006081dc3de83a520e",
+        "size": 3369
+      },
+      {
+        "path": "src/data/stylesData.test.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "70ad14b5c23295b4104e1c41c2ae34d4b9fd5dc42a5795abfe382adbf9f47e4b",
+        "size": 2191
+      },
+      {
+        "path": "src/data/stylesData.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "7804bd35a8bc654254318ca341864a74a79d91b44d5951b6b46bd5c01374291f",
+        "size": 21901
+      },
+      {
+        "path": "src/main.tsx",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "2788679de82a9233afb6eadfa088ece8971048f39e0e0b468e4fff5a2af4d268",
+        "size": 235
+      },
+      {
+        "path": "src/test/setup.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "fb93d2a8277fe3c87103165b63da433a791da5037e3a5dd285e862fad0dce82f",
+        "size": 1517
+      },
+      {
+        "path": "src/types.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "c4046387df36990df53b0f6578c96c645c2a54f9d63c0d7a2bd6fa77590b941d",
+        "size": 5542
+      },
+      {
+        "path": "src/vite-env.d.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+        "size": 38
+      },
+      {
+        "path": "tsconfig.json",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "d31a555e41e8a09eddeaa95aad76ba276872c5566064e70d88742f7b8915a687",
+        "size": 603
+      },
+      {
+        "path": "vite.config.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "e3ae0373a66ca93b799591c1f8e7e32471032d2a27d49d6bb71812ea35ab73f3",
+        "size": 252
+      },
+      {
+        "path": "vitest.config.ts",
+        "origin": "tracked",
+        "state": "present",
+        "digest": "eee08b328109bc2bec49b451e21944976bac02f2a0dfc19168b8e25ddf2b33a1",
+        "size": 337
+      }
+    ],
+    "digest": "bc019e84ed440ce4e2cbaef5c04815fa55f198cabeed0f6000ac59708d583e0f"
+  },
+  "source_digest": "ec9ac26b3e31095694e6ff44dfbfccbc42ab6e2f36a141e5ac21f3b2f3349b30",
+  "artifact_hashes": {
+    "codemap.json": "e424805d06d2e0fef6040ea391b50d7f8145f97b5a66925dfdc0dbc136b79d51",
+    "codemap.md": "128ce75796d19fb8ef2e4545602c82d0333871805716bff7b04974c3ab8b48e8",
+    "codemap.html": "aa9fa1d31447bc74800d000fb97c5362ef0694d66e5ec4d077e4f43181ac360f"
+  }
 }

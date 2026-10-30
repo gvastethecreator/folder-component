@@ -308,13 +308,11 @@ function RangeControl({
 
 function ControlSection({
   title,
-  description,
   children,
   defaultOpen = false,
   icon: Icon,
 }: {
   title: string;
-  description: string;
   children: ReactNode;
   defaultOpen?: boolean;
   icon?: ControlIcon;
@@ -333,7 +331,6 @@ function ControlSection({
             {Icon && <Icon size={13} stroke={1.7} aria-hidden />}
             <span className="control-section-title">{title}</span>
           </span>
-          <small>{description}</small>
         </span>
         <IconChevronDown size={13} stroke={1.7} aria-hidden />
       </summary>
@@ -455,44 +452,48 @@ export default function PlaygroundControls({
 
   const engine = ENGINE_CATALOG[animationEngine];
   const physicsDisabled = transitionCurve !== "spring";
-  const codeSnippet = buildPlaygroundSnippet({
-    animationEngine,
-    deploymentMode,
-    orientation,
-    springSettings,
-    spacingMultiplier,
-    visibleCardsCount,
-    fanDirection,
-    fanAngle,
-    coverTilt,
-    staggerDelay,
-    clickBehavior,
-    transitionCurve,
-    folderShape,
-    cardStyle,
-    gridItemSize,
-    theme,
-    textureEnabled,
-    noiseOpacity,
-    noiseScale,
-    tabFill,
-    tabColor,
-    tabWidth,
-    tabHeight,
-    tabAlignment,
-    labelVisible,
-    labelOpacity,
-    labelBackdropBlur,
-    folderBorderWidth,
-    folderBorderOpacity,
-    cardShadowBlur,
-    cardShadowOpacity,
-    folderRadius,
-    paletteId,
-    visualSource,
-    coverImageOpacity,
-    coverImageBlur,
-  } satisfies PlaygroundConfig);
+  // Only the Code tab shows the snippet; skip rebuilding it on every slider frame.
+  const codeSnippet =
+    activeTab === "code"
+      ? buildPlaygroundSnippet({
+          animationEngine,
+          deploymentMode,
+          orientation,
+          springSettings,
+          spacingMultiplier,
+          visibleCardsCount,
+          fanDirection,
+          fanAngle,
+          coverTilt,
+          staggerDelay,
+          clickBehavior,
+          transitionCurve,
+          folderShape,
+          cardStyle,
+          gridItemSize,
+          theme,
+          textureEnabled,
+          noiseOpacity,
+          noiseScale,
+          tabFill,
+          tabColor,
+          tabWidth,
+          tabHeight,
+          tabAlignment,
+          labelVisible,
+          labelOpacity,
+          labelBackdropBlur,
+          folderBorderWidth,
+          folderBorderOpacity,
+          cardShadowBlur,
+          cardShadowOpacity,
+          folderRadius,
+          paletteId,
+          visualSource,
+          coverImageOpacity,
+          coverImageBlur,
+        } satisfies PlaygroundConfig)
+      : "";
   const runtimeLabel =
     animationEngine === "css"
       ? "CSS only"
@@ -531,7 +532,6 @@ export default function PlaygroundControls({
             <IconAdjustmentsHorizontal size={14} stroke={1.7} aria-hidden="true" />
             <h2>Playground</h2>
           </div>
-          <p>{engine.statusLabel} · shared settings</p>
         </div>
         <button
           type="button"
@@ -612,14 +612,9 @@ export default function PlaygroundControls({
           id="controls-panel"
           role="tabpanel"
           aria-labelledby="controls-tab"
-          className="controls-panel custom-scrollbar min-h-0 flex-1 overflow-y-auto px-3"
+          className="controls-panel custom-scrollbar min-h-0 flex-1 overflow-y-auto px-4"
         >
-          <ControlSection
-            title="Grid & expansion"
-            description="Layout, density, and stack geometry"
-            icon={IconGeometry}
-            defaultOpen
-          >
+          <ControlSection title="Grid & expansion" icon={IconGeometry} defaultOpen>
             <section className="deployment-picker" aria-labelledby="deployment-picker-title">
               <div className="deployment-picker-heading">
                 <h3 id="deployment-picker-title">Expansion layout</h3>
@@ -743,11 +738,7 @@ export default function PlaygroundControls({
             />
           </ControlSection>
 
-          <ControlSection
-            title="Animation & interaction"
-            description="Engine, timing, and input response"
-            icon={IconPlayerPlay}
-          >
+          <ControlSection title="Animation & interaction" icon={IconPlayerPlay}>
             <SegmentControl
               label="Engine"
               value={animationEngine}
@@ -859,11 +850,7 @@ export default function PlaygroundControls({
             </fieldset>
           </ControlSection>
 
-          <ControlSection
-            title="Folder design"
-            description="Theme, artwork, palette, and tab"
-            icon={IconPalette}
-          >
+          <ControlSection title="Folder design" icon={IconPalette}>
             <div className="control-pair-grid">
               <SegmentControl
                 label="Theme"
@@ -1016,11 +1003,7 @@ export default function PlaygroundControls({
             )}
           </ControlSection>
 
-          <ControlSection
-            title="Surface & label"
-            description="Text, border, shadow, and grain"
-            icon={IconAdjustmentsHorizontal}
-          >
+          <ControlSection title="Surface & label" icon={IconAdjustmentsHorizontal}>
             <button
               type="button"
               role="switch"

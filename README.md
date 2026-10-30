@@ -31,9 +31,14 @@ component: **GSAP**, **Motion**, **Anime.js**, pure **CSS**, and native **WAAPI*
 - Switch animation engines without changing folder geometry or content.
 - Browse 20 curated folders with a different cover image on every folder.
 - Toggle between the responsive grid and a full-size single-folder preview with collection browsing.
+- Compare one folder in all five engines side by side: hover the row or press **Open all** to run
+  them together and read each engine's measured settle time and the worst frame of the run.
+- Share a setup by URL: changed settings are kept in the address bar (`#config=…`) and restored on
+  load.
 - Randomize the grid or force one of nine expansion layouts across every folder.
 - Scale a responsive 1–9 column grid through one folder-size/density control.
-- Switch between classic, diagonal, rounded, and Windows 11 folder silhouettes.
+- Switch between classic, diagonal, rounded, and Windows 11 folder silhouettes. The Windows 11
+  outline comes from the sibling [`folder-core`](../folder-core) geometry package.
 - Apply six color palettes or a custom color from the native picker.
 - Tune tab size/alignment, cover opacity/blur, label glass, border weight/opacity/radius, and SVG
   noise.
@@ -45,7 +50,8 @@ component: **GSAP**, **Motion**, **Anime.js**, pure **CSS**, and native **WAAPI*
 
 ## Quick start
 
-Use the repository runtime baseline: Node.js 24.15.0 and pnpm 12.0.0.
+Use the repository runtime baseline: Node.js 24.15.0 and pnpm 12.0.0. Clone `folder-core` next to
+this repository first; it is linked as `link:../folder-core`.
 
 ```sh
 pnpm install
@@ -77,10 +83,10 @@ variables. Pexels imagery is used under the [Pexels license](https://www.pexels.
 
 ## Status
 
-- Local gates cover 98 unit tests and 22 Chromium end-to-end scenarios.
+- Local gates cover 98 unit tests and 23 Chromium end-to-end scenarios.
 - Firefox, Safari, and manual screen-reader testing are not part of the automated baseline.
 - Motion and Anime.js load on demand and prefetch on pointer or keyboard intent. The initial
-  JavaScript bundle is 118.28 kB gzip, down from 151.67 kB before this split.
+  JavaScript bundle is 120.07 kB gzip, down from 151.67 kB before this split.
 
 ## License
 

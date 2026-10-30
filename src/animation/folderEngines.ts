@@ -10,21 +10,25 @@ export interface FolderEngineController {
   destroy: () => void;
 }
 
-export interface FolderEngineOptions {
+/** Layout and timing values that controllers read on every `setOpen`, so they can change live. */
+export interface FolderEngineTuning {
+  collapsed: CardTransform[];
+  expanded: CardTransform[];
+  frontOpen: Pick<CardTransform, "y" | "scale">;
+  transitionCurve: TransitionCurve;
+  springSettings: SpringSettings;
+  duration: number;
+  staggerDelay: number;
+}
+
+export interface FolderEngineOptions extends FolderEngineTuning {
   engine: AnimationEngine;
   root: HTMLElement;
   cards: HTMLElement[];
   front: HTMLElement;
   flash: HTMLElement | null;
-  collapsed: CardTransform[];
-  expanded: CardTransform[];
-  frontOpen: Pick<CardTransform, "y" | "scale">;
   initialOpen: boolean;
   reducedMotion: boolean;
-  transitionCurve: TransitionCurve;
-  springSettings: SpringSettings;
-  duration: number;
-  staggerDelay: number;
 }
 
 function transformValue(transform: CardTransform) {
@@ -303,6 +307,8 @@ function createWaapiController(options: FolderEngineOptions): FolderEngineContro
 function createGsapController(options: FolderEngineOptions): FolderEngineController {
   const targets = [...options.cards, options.front];
   let activeTimeline: gsap.core.Timeline | null = null;
+  // Immediate snaps write raw transforms, so the next tween must re-read them once.
+  let snapped = false;
 
   const pulseTween = gsap.fromTo(
     options.root,
@@ -335,15 +341,18 @@ function createGsapController(options: FolderEngineOptions): FolderEngineControl
     if (immediate || options.reducedMotion) {
       setImmediateState(options, open);
       setLayers(targets, false);
+      snapped = true;
       return;
     }
 
+    const parseTransform = snapped;
+    snapped = false;
     const transforms = open ? options.expanded : options.collapsed;
     const ease = getGsapEase(options.transitionCurve, options.springSettings);
     setLayers(targets, true);
 
     activeTimeline = gsap.timeline({
-      defaults: { duration: options.duration, ease, overwrite: "auto" },
+      defaults: { duration: options.duration, ease, overwrite: "auto", parseTransform },
       onComplete: () => setLayers(targets, false),
     });
     activeTimeline.to(

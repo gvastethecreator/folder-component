@@ -1,11 +1,7 @@
 import type { AnimationEngine, PlaygroundConfig } from "../types";
 import { FOLDER_PALETTES } from "../config/playgroundCatalog";
-import {
-  getWindows11ClipTransform,
-  getWindows11FolderPaths,
-  getWindows11OutlineTransform,
-  WINDOWS11_FOLDER_VIEWBOX,
-} from "../config/folderShapeGeometry";
+import { FOLDER_VIEWBOX, folderLayers, tabTransform } from "folder-core";
+import { getWindows11ClipTransform } from "../config/folderShapeGeometry";
 import { getGsapEase, getMotionDuration, getNativeEase, getSpringProfile } from "./animationTiming";
 
 export type SpringCapability = "native" | "approximation";
@@ -410,12 +406,12 @@ export function buildPlaygroundSnippet(config: PlaygroundConfig): string {
   const engineImport = standaloneEngineImport(config.animationEngine);
   const engineAdapter = standaloneEngineAdapter(config);
   const windows11ClipTransform = getWindows11ClipTransform(config.tabAlignment);
-  const windows11OutlineTransform = getWindows11OutlineTransform(config.tabAlignment) ?? "";
-  const windows11Paths = getWindows11FolderPaths(
-    config.tabWidth,
-    config.tabHeight,
-    config.folderRadius,
-  );
+  const windows11OutlineTransform = tabTransform(config.tabAlignment) ?? "";
+  const windows11Paths = folderLayers({
+    tabWidth: config.tabWidth,
+    tabHeight: config.tabHeight,
+    radius: config.folderRadius,
+  });
   const demoFolders = [
     {
       id: "signal",
@@ -570,7 +566,7 @@ function DemoFolder({ folder }) {
       <span className="demo-back">
         {config.cardStyle === "folder" && <span className="demo-tab" />}
         {config.folderShape === "windows11" && (
-          <svg className="demo-shape-outline demo-shape-outline-back" viewBox=${quote(WINDOWS11_FOLDER_VIEWBOX)} preserveAspectRatio="none" aria-hidden="true">
+          <svg className="demo-shape-outline demo-shape-outline-back" viewBox=${quote(FOLDER_VIEWBOX)} preserveAspectRatio="none" aria-hidden="true">
             <path d=${quote(windows11Paths.back)} transform=${quote(windows11OutlineTransform)} />
           </svg>
         )}
@@ -602,7 +598,7 @@ function DemoFolder({ folder }) {
       <span className="demo-front">
         {config.labelVisible && <span className="demo-label">{folder.title}</span>}
         {config.folderShape === "windows11" && (
-          <svg className="demo-shape-outline demo-shape-outline-front" viewBox=${quote(WINDOWS11_FOLDER_VIEWBOX)} preserveAspectRatio="none" aria-hidden="true">
+          <svg className="demo-shape-outline demo-shape-outline-front" viewBox=${quote(FOLDER_VIEWBOX)} preserveAspectRatio="none" aria-hidden="true">
             <path d=${quote(windows11Paths.front)} transform=${quote(windows11OutlineTransform)} />
           </svg>
         )}

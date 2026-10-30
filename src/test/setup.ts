@@ -4,6 +4,8 @@ import { cleanup } from "@testing-library/react";
 
 afterEach(() => {
   cleanup();
+  // App mirrors its settings into the URL hash; start every test from the defaults.
+  window.history.replaceState(null, "", "/");
 });
 
 if (typeof window !== "undefined") {
