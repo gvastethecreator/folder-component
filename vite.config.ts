@@ -6,6 +6,11 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
     host: "localhost",
-    port: 3000,
+    port: 22777,
+    strictPort: true,
+  },
+  preview: {
+    port: 22778,
+    strictPort: true,
   },
 });

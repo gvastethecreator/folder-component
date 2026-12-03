@@ -17,7 +17,7 @@ Public entry: `README.md`.
 ## Commands
 
 - `pnpm install --frozen-lockfile`
-- `pnpm run dev` — http://localhost:3000
+- `pnpm run dev` — http://localhost:22777
 - `pnpm run check` — format, lint, typecheck, unit tests, build
 - `pnpm run test:e2e` — Chromium
 - `pnpm run build:pages` — Pages artifact

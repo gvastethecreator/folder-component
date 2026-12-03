@@ -34,4 +34,4 @@ Build the exact GitHub Pages artifact:
 pnpm run build:pages
 ```
 
-The Pages artifact must reference assets below `/folder-component/assets/`. The local development server stays at `http://localhost:3000/`.
+The Pages artifact must reference assets below `/folder-component/assets/`. The local development server stays at `http://localhost:22777/`.
