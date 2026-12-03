@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "source_commit": "d8f231eb13d2528cfc975465be397b3450a17728",
+  "source_commit": "6ad97f60340fede6fb22d246444bbbaae78d0aef",
   "working_tree_dirty": true,
-  "generated_at": "2026-10-30T15:51:44Z",
-  "generation_id": "830f9e9e3f7c91c652e64ceda0298a08063ba9277a84f6fdfeb226d4bca11170",
+  "generated_at": "2026-12-03T22:42:41Z",
+  "generation_id": "48bf9a736898e32f4b7377392052c2e8c639bc106d0540be07210670b660c9cc",
   "analysis": {
     "version": "syntax-1",
     "digest": "ae6d608d107619ec3efae990b53b43e523c90e8f5d2c3e86ab86c9e8ec95d260"
@@ -60,8 +60,8 @@
         "path": "package.json",
         "origin": "tracked",
         "state": "present",
-        "digest": "c9ae09a3ea21cd57b36d13e64a86d2403ee577724bf3a376bc460cc2ae62c6c4",
-        "size": 2239
+        "digest": "00af2ef4af5437883369b13a677636d90e06253217c226db66ba8b0f49e69941",
+        "size": 2241
       },
       {
         "path": "playwright.config.ts",
@@ -74,8 +74,8 @@
         "path": "scripts/clean.ts",
         "origin": "tracked",
         "state": "present",
-        "digest": "2c525a8975dde105d4d69052f9149a4b7f60e2004c4c75a4a14693f489da69c0",
-        "size": 901
+        "digest": "dbd663ea7f1c5a87d855d18782886143928775c0c8bb736b6f0aca65cd835e20",
+        "size": 937
       },
       {
         "path": "src/App.test.tsx",
@@ -149,7 +149,7 @@
       },
       {
         "path": "src/components/EngineCompare.tsx",
-        "origin": "untracked",
+        "origin": "tracked",
         "state": "present",
         "digest": "43cf509836a3a56c601bbc199cdae53099445bafe2f6faeefb90c6cff3cdcd5f",
         "size": 5385
@@ -179,8 +179,8 @@
         "path": "src/components/StyleFolder.test.tsx",
         "origin": "tracked",
         "state": "present",
-        "digest": "9d5fef79c4e158c405adb3b513c1255558904dfd691785c36b1fe1305c5e744f",
-        "size": 11282
+        "digest": "ac1c21852cbd5bd102cd830600cd9200d26491dcbb28995cf776370465768144",
+        "size": 11330
       },
       {
         "path": "src/components/StyleFolder.tsx",
@@ -212,14 +212,14 @@
       },
       {
         "path": "src/config/shareableConfig.test.ts",
-        "origin": "untracked",
+        "origin": "tracked",
         "state": "present",
         "digest": "6a508afdebf2a8acc1d1d7c36626bfa3394677ad32ed40dcdf766b3bfc993707",
         "size": 1607
       },
       {
         "path": "src/config/shareableConfig.ts",
-        "origin": "untracked",
+        "origin": "tracked",
         "state": "present",
         "digest": "a0fe638716ba7512107bd62ec686d830a5ebbc93ac117a006081dc3de83a520e",
         "size": 3369
@@ -288,12 +288,12 @@
         "size": 337
       }
     ],
-    "digest": "bc019e84ed440ce4e2cbaef5c04815fa55f198cabeed0f6000ac59708d583e0f"
+    "digest": "20d5d2b3e92fc99fa3088bae0b6ef50b715ab2a70f743120707d9950fd40fe14"
   },
-  "source_digest": "ec9ac26b3e31095694e6ff44dfbfccbc42ab6e2f36a141e5ac21f3b2f3349b30",
+  "source_digest": "452244453300fcf214d2004ef3deca04634cc63bfa07dbbbaf9b91d70cd40830",
   "artifact_hashes": {
-    "codemap.json": "e424805d06d2e0fef6040ea391b50d7f8145f97b5a66925dfdc0dbc136b79d51",
-    "codemap.md": "128ce75796d19fb8ef2e4545602c82d0333871805716bff7b04974c3ab8b48e8",
-    "codemap.html": "aa9fa1d31447bc74800d000fb97c5362ef0694d66e5ec4d077e4f43181ac360f"
+    "codemap.json": "b9015800c273de3ec7f644c8b463b9e5a0435dbbacb4710c254cb8d834c505aa",
+    "codemap.md": "b1fdd3988348862980fdf06283e4cc729d616c6e567561e3e008c7189eee138b",
+    "codemap.html": "22b477824c29db0bfca564672282cdd714972481c310202958a4bbf811503bed"
   }
 }

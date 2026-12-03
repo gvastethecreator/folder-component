@@ -21,3 +21,12 @@ logs/*
 
 # Vitest 5 artifacts
 .vitest/
+
+# Local CSS audit output
+.css-sanitization/
+
+# Code map publisher scratch
+docs/codemap/.review/
+docs/codemap/.staging/
+docs/codemap/.publication/
+docs/codemap/.publisher.lock

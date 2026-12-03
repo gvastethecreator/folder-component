@@ -10,7 +10,7 @@ Thanks for helping improve Folder Component.
 
 ## Local workflow
 
-Use Node.js 24.15.0 and pnpm 12.0.0.
+Use Node.js 24.23.0 and pnpm 12.26.0.
 
 ```sh
 pnpm install --frozen-lockfile

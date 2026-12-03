@@ -2,7 +2,7 @@
 
 Static React 19 + Vite 8 (Rolldown) + Tailwind v4 playground. Five animation engines share one folder contract. No backend, no secrets, no env files.
 
-Package manager: **pnpm@12.0.0**. Runtime: Node.js baseline 24.15.0 (`engines.node` >=22.22.2). Do not swap pnpm, Vite, React, or Tailwind.
+Package manager: **pnpm@12.26.0**. Runtime: Node.js baseline 24.23.0 (`engines.node` >=22.22.2). Do not swap pnpm, Vite, React, or Tailwind.
 
 Public entry: `README.md`.
 
@@ -25,3 +25,17 @@ Public entry: `README.md`.
 ## Code map
 
 `docs/codemap/` is generated. Refresh it with `maintain-code-map`. Do not hand-edit one artifact.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues and the linked GitHub Project hold live state. `.scratch/` holds synchronized local mirrors. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+`bug`, `enhancement`, `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context layout. See `docs/agents/domain.md`.

@@ -50,7 +50,7 @@ component: **GSAP**, **Motion**, **Anime.js**, pure **CSS**, and native **WAAPI*
 
 ## Quick start
 
-Use the repository runtime baseline: Node.js 24.15.0 and pnpm 12.0.0. Clone `folder-core` next to
+Use the repository runtime baseline: Node.js 24.23.0 and pnpm 12.26.0. Clone `folder-core` next to
 this repository first; it is linked as `link:../folder-core`.
 
 ```sh
@@ -86,7 +86,7 @@ variables. Pexels imagery is used under the [Pexels license](https://www.pexels.
 - Local gates cover 98 unit tests and 23 Chromium end-to-end scenarios.
 - Firefox, Safari, and manual screen-reader testing are not part of the automated baseline.
 - Motion and Anime.js load on demand and prefetch on pointer or keyboard intent. The initial
-  JavaScript bundle is 120.07 kB gzip, down from 151.67 kB before this split.
+  JavaScript bundle is 129.03 kB gzip.
 
 ## License
 

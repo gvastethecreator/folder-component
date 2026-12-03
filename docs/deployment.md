@@ -6,19 +6,18 @@ The live playground is a GitHub Project Page:
 
 ## GitHub Pages
 
-`.github/workflows/pages.yml` runs on pushes to `main` and can also start manually. It:
+`.github/workflows/ci.yml` runs on pushes to `main`, pull requests, and manual starts. Pull requests stop after verification. A push to `main` continues to GitHub Pages:
 
-1. Installs the pnpm-locked dependencies.
-2. Runs typecheck, lint, formatting, unit tests, Chromium flows, and a dependency audit.
-3. Builds with the required Vite base path `/folder-component/`.
-4. Uploads `dist/` as a Pages artifact.
-5. Deploys through the `github-pages` environment.
+1. `verify` installs the pnpm-locked dependencies, audits them, and runs `pnpm run check`.
+2. `browser (Chromium)` runs the Playwright suite.
+3. `build static site` builds with the Vite base path `/folder-component/` and uploads `dist/`.
+4. `deploy` publishes that artifact through the `github-pages` environment.
 
 Third-party Actions are pinned to full commit SHAs. The release tag stays as an inline comment so updates remain reviewable without mutable major-version tags.
 
 GitHub Pages must use **GitHub Actions** as its publishing source. A `gh-pages` branch is not required.
 
-The workflow installs pnpm 12.0.0 to match `packageManager`.
+The workflow installs pnpm 12.26.0 to match `packageManager`.
 
 ## Local production checks
 

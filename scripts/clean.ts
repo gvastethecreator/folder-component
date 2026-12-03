@@ -11,6 +11,8 @@ const targets = [
   "playwright-report",
   ".local",
   ".scratch/verification",
+  ".vitest",
+  ".css-sanitization",
   "logs/dev-server.err.log",
   "logs/dev-server.out.log",
   "logs/ui-verification",

@@ -2,88 +2,86 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "📥 install",
-      "type": "shell",
-      "command": "pnpm install --frozen-lockfile"
-    },
-    {
-      "label": "⚡ dev",
+      "label": "▶️ Dev",
       "type": "shell",
       "command": "pnpm run dev",
       "isBackground": true,
       "problemMatcher": []
     },
     {
-      "label": "📦 build",
+      "label": "🧪 Test",
       "type": "shell",
-      "command": "pnpm run build"
+      "command": "pnpm run test",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
     },
     {
-      "label": "🌐 build:pages",
+      "label": "🧹 Lint",
       "type": "shell",
-      "command": "pnpm run build:pages"
+      "command": "pnpm run lint",
+      "problemMatcher": []
     },
     {
-      "label": "👀 preview",
+      "label": "✨ Format",
+      "type": "shell",
+      "command": "pnpm run format",
+      "problemMatcher": []
+    },
+    {
+      "label": "🔷 Typecheck",
+      "type": "shell",
+      "command": "pnpm run typecheck",
+      "problemMatcher": []
+    },
+    {
+      "label": "🏗️ Build",
+      "type": "shell",
+      "command": "pnpm run build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "👀 Preview",
       "type": "shell",
       "command": "pnpm run preview",
-      "isBackground": true
+      "isBackground": true,
+      "problemMatcher": []
     },
     {
-      "label": "🔷 typecheck",
+      "label": "🌐 Pages build",
       "type": "shell",
-      "command": "pnpm run typecheck"
+      "command": "pnpm run build:pages",
+      "problemMatcher": []
     },
     {
-      "label": "🔍 lint",
+      "label": "🎭 Browser tests",
       "type": "shell",
-      "command": "pnpm run lint"
+      "command": "pnpm run test:e2e",
+      "problemMatcher": []
     },
     {
-      "label": "🔧 lint:fix",
+      "label": "📥 Install",
       "type": "shell",
-      "command": "pnpm run lint:fix"
+      "command": "pnpm install --frozen-lockfile",
+      "problemMatcher": []
     },
     {
-      "label": "✨ format",
+      "label": "🧹 Clean",
       "type": "shell",
-      "command": "pnpm run format"
+      "command": "pnpm run clean",
+      "problemMatcher": []
     },
     {
-      "label": "📐 format:check",
+      "label": "📈 Coverage",
       "type": "shell",
-      "command": "pnpm run format:check"
+      "command": "pnpm run test:coverage",
+      "problemMatcher": []
     },
     {
-      "label": "🧪 test",
+      "label": "🧭 Dependencies",
       "type": "shell",
-      "command": "pnpm run test"
-    },
-    {
-      "label": "📈 coverage",
-      "type": "shell",
-      "command": "pnpm run test:coverage"
-    },
-    {
-      "label": "🎭 e2e",
-      "type": "shell",
-      "command": "pnpm run test:e2e"
-    },
-    {
-      "label": "🧹 clean",
-      "type": "shell",
-      "command": "pnpm run clean"
-    },
-    {
-      "label": "🧭 deps",
-      "type": "shell",
-      "command": "pnpm run deps:check"
-    },
-    {
-      "label": "✅ check",
-      "type": "shell",
-      "command": "pnpm run check",
-      "group": { "kind": "build", "isDefault": true }
+      "command": "pnpm run deps:check",
+      "problemMatcher": []
     }
   ]
 }

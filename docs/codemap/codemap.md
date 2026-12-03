@@ -1,7 +1,7 @@
 # Code map: folder-component
 
-Generated: 2026-10-30T15:51:44Z | Commit: `d8f231eb13d2` | Schema: 2
-Generation: `830f9e9e3f7c91c652e64ceda0298a08063ba9277a84f6fdfeb226d4bca11170`
+Generated: 2026-12-03T22:42:41Z | Commit: `6ad97f60340f` | Schema: 2
+Generation: `48bf9a736898e32f4b7377392052c2e8c639bc106d0540be07210670b660c9cc`
 Scope: . | Inventory: working-tree
 Nodes: 54 | Edges: 179 | Flows: 0
 
