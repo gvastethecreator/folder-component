@@ -38,7 +38,7 @@
     "animejs": "^5.0.0",
     "folder-core": "link:../folder-core",
     "gsap": "3.15.1",
-    "motion": "^14.14.0",
+    "motion": "^15.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
