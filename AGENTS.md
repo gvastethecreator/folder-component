@@ -22,10 +22,6 @@ Public entry: `README.md`.
 - `pnpm run test:e2e` — Chromium
 - `pnpm run build:pages` — Pages artifact
 
-## Code map
-
-`docs/codemap/` is generated. Refresh it with `maintain-code-map`. Do not hand-edit one artifact.
-
 ## Agent skills
 
 ### Issue tracker
